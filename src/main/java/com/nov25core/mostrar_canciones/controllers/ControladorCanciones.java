@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import com.nov25core.mostrar_canciones.models.Cancion;
 import com.nov25core.mostrar_canciones.services.ServicioCanciones;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
 @Controller
@@ -80,6 +82,14 @@ public class ControladorCanciones {
         }
         cancion.setId(idCancion);
         this.servicioCanciones.actualizaCancion(cancion);
+        return "redirect:/canciones";
+    }
+
+    //Elimina canción
+    @DeleteMapping("/canciones/eliminar/{idCancion}")
+    public String eliminar(@PathVariable("idCancion") Long idCancion, HttpSession session) {
+
+        this.servicioCanciones.eliminaCancion(idCancion);
         return "redirect:/canciones";
     }
 }

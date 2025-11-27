@@ -16,9 +16,17 @@
     <p><strong>Fecha de creación:</strong> ${cancion.fechaCreacion}</p>
     <p><strong>Fecha de actualización:</strong> ${cancion.fechaActualizacion}</p>
 
+    <%-- Actualiza canción --%>
     <form action="/canciones/formulario/editar/${cancion.id}" method="GET">
         <input type="submit" value="Actualizar Canción"/>
     </form>
+
+    <%-- Elimina canción --%>
+    <form action="/canciones/eliminar/${cancion.id}" method="POST">
+        <input type="hidden" name="_method" value="DELETE"/>
+        <input type="submit" value="Eliminar Canción"/>
+    </form>
+
 
     <br>
     <a href="/canciones">Volver a lista de canciones</a>

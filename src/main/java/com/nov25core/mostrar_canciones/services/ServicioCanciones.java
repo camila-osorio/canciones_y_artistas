@@ -33,4 +33,9 @@ public class ServicioCanciones {
     public Cancion actualizaCancion(Cancion cancion) {
         return repositorioCanciones.save(cancion);
     }
+
+    //Eliminar canción
+    public void eliminaCancion(Long id){
+        this.repositorioCanciones.deleteById(id);
+    }
 }
