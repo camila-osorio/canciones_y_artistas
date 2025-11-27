@@ -16,6 +16,10 @@
     <p><strong>Fecha de creación:</strong> ${cancion.fechaCreacion}</p>
     <p><strong>Fecha de actualización:</strong> ${cancion.fechaActualizacion}</p>
 
+    <form action="/canciones/formulario/editar/${cancion.id}" method="GET">
+        <input type="submit" value="Actualizar Canción"/>
+    </form>
+
     <br>
     <a href="/canciones">Volver a lista de canciones</a>
 </body>

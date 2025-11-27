@@ -29,4 +29,8 @@ public class ServicioCanciones {
         return repositorioCanciones.save(cancion);
     }
 
+    //Actualiza canción
+    public Cancion actualizaCancion(Cancion cancion) {
+        return repositorioCanciones.save(cancion);
+    }
 }
