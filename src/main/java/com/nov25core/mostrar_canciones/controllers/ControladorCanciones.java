@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
 import com.nov25core.mostrar_canciones.models.Cancion;
+import com.nov25core.mostrar_canciones.services.ServicioArtistas;
 import com.nov25core.mostrar_canciones.services.ServicioCanciones;
 
 import jakarta.servlet.http.HttpSession;
@@ -19,8 +20,14 @@ import jakarta.validation.Valid;
 
 @Controller
 public class ControladorCanciones {
+
+    private final ServicioArtistas servicioArtistas;
     @Autowired
     private ServicioCanciones servicioCanciones;
+
+    ControladorCanciones(ServicioArtistas servicioArtistas) {
+        this.servicioArtistas = servicioArtistas;
+    }
 
     // Despliega todas las canciones
     @GetMapping("/canciones")
@@ -41,6 +48,9 @@ public class ControladorCanciones {
     @GetMapping("/canciones/formulario/agregar")
     public String formularioAgregarCancion(Model model) {
         model.addAttribute("cancion", new Cancion());
+
+        //Enviar listas de artistas
+        model.addAttribute("listaArtistas", servicioArtistas.obtenerTodosLosArtistas());
         return "agregarCancion.jsp";
     }
 
@@ -51,8 +61,13 @@ public class ControladorCanciones {
                                         Model model) {
         //Validación
         if (result.hasErrors()) {
+            //Si hay error, volver a cargar lista de artistas
+            model.addAttribute("listaArtistas", servicioArtistas.obtenerTodosLosArtistas());
             return "agregarCancion.jsp";
         }
+        //Obtener artista por id y enlazarlo
+        cancion.setArtista(servicioArtistas.obtenerArtistaPorId(cancion.getArtista().getId()));
+
         this.servicioCanciones.agregarCancion(cancion);
         return "redirect:/canciones";
     }

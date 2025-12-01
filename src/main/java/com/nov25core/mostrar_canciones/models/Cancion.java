@@ -10,6 +10,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 
@@ -21,8 +23,11 @@ public class Cancion {
     private Long id;
     @Size(min = 5, message = "Debe contener al menos 5 caracteres.")
     private String titulo;
-    @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
-    private String artista;
+    //Artista
+    //Relación M:1 con artistas
+    @ManyToOne
+    @JoinColumn(name = "id_artista")
+    private Artistas artista;
     @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
     private String album;
     @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
@@ -55,12 +60,23 @@ public class Cancion {
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
-    public String getArtista() {
+
+    //Se modifica Get y Set de <atributo artista
+    // public String getArtista() {
+    //     return artista;
+    // }
+    // public void setArtista(String artista) {
+    //     this.artista = artista;
+    // }
+
+    public Artistas getArtista(){
         return artista;
     }
-    public void setArtista(String artista) {
+
+    public void setArtista(Artistas artista){
         this.artista = artista;
     }
+
     public String getAlbum() {
         return album;
     }
@@ -85,10 +101,8 @@ public class Cancion {
 
     @Override
     public String toString() {
-        return "cancion [id=" + id + ", titulo=" + titulo + ", artista=" + artista + ", album=" + album + ", genero="
+        return "Cancion [id=" + id + ", titulo=" + titulo + ", artista=" + artista + ", album=" + album + ", genero="
                 + genero + ", idioma=" + idioma + ", fechaCreacion=" + fechaCreacion + ", fechaActualizacion="
                 + fechaActualizacion + "]";
     }
-
-    
 }

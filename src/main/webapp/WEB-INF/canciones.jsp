@@ -17,7 +17,7 @@
         <c:forEach var="cancion" items="${listaCanciones}">
             <tr>
                 <td>${cancion.titulo}</td>
-                <td>${cancion.artista}</td>
+                <td>${cancion.artista.nombre} ${cancion.artista.apellido}</td>
                 <td>
                     <a href="/canciones/detalle/${cancion.id}">Detalle</a>
                 </td>
@@ -30,5 +30,9 @@
     <form action="/canciones/formulario/agregar" method="GET">
         <button type="submit">Agregar Canción</button>
     </form>
+
+    <br><br>
+    <!-- Ir a artistas -->
+    <a href="/artistas">Ir a artistas</a>
 </body>
 </html>

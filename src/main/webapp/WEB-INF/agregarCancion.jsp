@@ -18,9 +18,12 @@
         </p>
 
         <p>
-            <label for="artista">Artista:</label>
-            <form:input type="text" path="artista"/>
-            <form:errors path="artista"/>
+            <%-- //Listado de artistas --%>
+            <label for="idArtista">Artista:</label>
+            <form:select path="artista.id" id = "idArtista">
+                <form:options items="${listaArtistas}" itemValue="id" itemLabel="nombre"/>
+            </form:select>
+
         </p>
 
         <p>
